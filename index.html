@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pijma - Trí tuệ bài học</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --clay-bg: rgba(255, 255, 255, 0.92);
+      --clay-shadow: 12px 16px 32px rgba(37, 99, 235, 0.13), -8px -8px 20px rgba(255, 255, 255, 0.95), inset 4px 4px 10px rgba(255, 255, 255, 0.95), inset -4px -5px 12px rgba(147, 197, 253, 0.35);
+      --clay-btn-blue: 0 12px 24px -6px rgba(37, 99, 235, 0.45), inset 3px 3px 8px rgba(255, 255, 255, 0.4), inset -3px -4px 8px rgba(30, 58, 138, 0.35);
+      --clay-inset: inset 4px 4px 10px rgba(147, 197, 253, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0F172A;
+      background: linear-gradient(145deg, #EBF4FF 0%, #F5F9FF 48%, #DBEAFE 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .ambient-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 9999px; filter: blur(85px); opacity: 0.65; animation: floatBlob 18s ease-in-out infinite alternate; }
+    .blob-1 { width: 44vw; height: 44vw; max-width: 560px; max-height: 560px; background: rgba(37, 99, 235, 0.25); top: -120px; left: -80px; }
+    .blob-2 { width: 40vw; height: 40vw; max-width: 500px; max-height: 500px; background: rgba(56, 189, 248, 0.25); bottom: -100px; right: -60px; animation-delay: -6s; }
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -20px) scale(1.05); }
+    }
+    body.no-anim .blob, body.no-anim .animate-fade-slide, body.no-anim .shimmer { animation: none !important; transition: none !important; }
+    body.dark-mode {
+      color: #E2E8F0;
+      background: linear-gradient(145deg, #0B1220 0%, #0F172A 52%, #172554 100%);
+      --clay-bg: rgba(15, 23, 42, 0.9);
+      --clay-shadow: 12px 16px 32px rgba(2, 6, 23, 0.55), -6px -6px 18px rgba(30, 41, 59, 0.35), inset 2px 2px 8px rgba(148, 163, 184, 0.14), inset -4px -5px 12px rgba(2, 6, 23, 0.65);
+      --clay-inset: #1E293B;
+    }
+    body.dark-mode .glass-panel, body.dark-mode .glass-card {
+      border-color: rgba(148, 163, 184, 0.18);
+    }
+    body.dark-mode .clay-inset {
+      background: #1E293B !important;
+      box-shadow: inset 3px 3px 8px rgba(2, 6, 23, 0.65), inset -2px -2px 6px rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      color: #F8FAFC !important;
+    }
+    body.dark-mode input,
+    body.dark-mode textarea,
+    body.dark-mode select {
+      color: #F8FAFC !important;
+      background-color: #1E293B !important;
+    }
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder {
+      color: #94A3B8 !important;
+      opacity: 1;
+    }
+    body.dark-mode select option {
+      background-color: #0F172A;
+      color: #F8FAFC;
+    }
+    body.dark-mode .solution-content { color: #E2E8F0 !important; }
+    body.dark-mode .solution-content h1,
+    body.dark-mode .solution-content h2,
+    body.dark-mode .solution-content h3,
+    body.dark-mode .solution-content strong { color: #93C5FD !important; }
+    body.dark-mode .solution-content code {
+      background: rgba(56, 189, 248, 0.18) !important;
+      color: #E0F2FE !important;
+    }
+    body.dark-mode .text-slate-900 { color: #F8FAFC !important; }
+    body.dark-mode .text-slate-800 { color: #E2E8F0 !important; }
+    body.dark-mode .text-slate-700 { color: #CBD5E1 !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color: #94A3B8 !important; }
+    body.dark-mode .text-blue-700 { color: #93C5FD !important; }
+    body.dark-mode .bg-blue-50 { background-color: rgba(30, 58, 138, 0.35) !important; color: #BFDBFE !important; }
+    body.dark-mode .bg-rose-50 { background-color: rgba(136, 19, 55, 0.35) !important; color: #FECDD3 !important; border-color: rgba(244, 63, 94, 0.35) !important; }
+    body.dark-mode .bg-white, body.dark-mode .bg-white\/90, body.dark-mode .bg-white\/80, body.dark-mode .bg-white\/60, body.dark-mode .bg-white\/55, body.dark-mode .bg-white\/40 {
+      background-color: rgba(30, 41, 59, 0.9) !important;
+      color: #F1F5F9 !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    body.dark-mode .nav-btn:not(.active):hover { background: rgba(30, 41, 59, 0.9); color: #93C5FD; }
+    body.dark-mode .clay-pill {
+      box-shadow: 6px 8px 18px rgba(2, 6, 23, 0.45), inset 1px 1px 4px rgba(148, 163, 184, 0.16);
+    }
+    .glass-panel, .glass-card {
+      background: var(--clay-bg);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: var(--clay-shadow);
+    }
+    .glass-card { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .glass-card-hover:hover { transform: translateY(-5px); }
+    .clay-pill {
+      box-shadow: 6px 8px 18px rgba(37, 99, 235, 0.1), -4px -4px 12px rgba(255, 255, 255, 0.95), inset 2px 2px 6px rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s ease;
+    }
+    .clay-pill:active { transform: scale(0.96); }
+    .clay-inset { background: #F0F6FF; box-shadow: var(--clay-inset); border: 1px solid rgba(255, 255, 255, 0.75); }
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+      box-shadow: var(--clay-btn-blue);
+    }
+    .nav-btn:not(.active):hover { background: #F0F6FF; color: #1E3A8A; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-slide { animation: fadeSlideIn 0.35s ease forwards; }
+    .shimmer {
+      background: linear-gradient(90deg, rgba(219,234,254,0.45) 25%, rgba(255,255,255,0.95) 50%, rgba(219,234,254,0.45) 75%);
+      background-size: 200% 100%;
+      animation: shimmerMove 1.4s infinite linear;
+    }
+    @keyframes shimmerMove { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .solution-content h1, .solution-content h2, .solution-content h3 { color: #1E3A8A; font-weight: 700; margin: 0.8rem 0 0.35rem; }
+    .solution-content p { margin-bottom: 0.55rem; line-height: 1.65; }
+    .solution-content ul, .solution-content ol { margin-left: 1.25rem; margin-bottom: 0.65rem; list-style: disc; }
+    .solution-content ol { list-style: decimal; }
+    .solution-content code { background: rgba(37, 99, 235, 0.1); color: #1E3A8A; padding: 0.1rem 0.35rem; border-radius: 0.35rem; font-weight: 600; }
+    .progress-ring-circle { transition: stroke-dashoffset 0.7s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
+    .bar-fill { transition: width 0.6s ease, height 0.6s ease; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="relative z-10 flex min-h-screen w-full max-w-[1600px] mx-auto p-3 sm:p-4 lg:p-5 gap-4 lg:gap-5">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/25 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="glass-panel fixed lg:sticky top-3 lg:top-5 left-3 lg:left-0 h-[calc(100vh-6rem)] lg:h-[calc(100vh-2.5rem)] w-72 p-4 flex flex-col justify-between z-40 transition-transform duration-300 -translate-x-[120%] lg:translate-x-0 shrink-0">
+      <div class="flex flex-col gap-4 overflow-y-auto pr-0.5">
+        <div class="flex items-center justify-between px-1.5 pt-1">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pijma</div>
+              <div class="text-xs font-medium text-blue-600 mt-1">Trí tuệ bài học</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl hover:bg-white/70 text-slate-600" aria-label="Đóng menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="sidebarSearch" type="text" placeholder="Tìm bài tập, lịch sử..." onkeydown="if(event.key==='Enter'){document.getElementById('historySearch').value=this.value;switchTab('history');renderHistory();}" class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl clay-inset text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+        </div>
+
+        <nav class="flex flex-col gap-1.5" id="mainNav">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Tổng quan</span>
+          </button>
+          <button data-tab="photo" onclick="switchTab('photo')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="camera" class="w-4 h-4"></i><span>Chụp & Giải bài</span>
+            <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">AI</span>
+          </button>
+          <button data-tab="text" onclick="switchTab('text')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="zap" class="w-4 h-4"></i><span>Nhập đề nhanh</span>
+          </button>
+          <button data-tab="motivation" onclick="switchTab('motivation')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="trophy" class="w-4 h-4"></i><span>Rank & Tập trung</span>
+            <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">XP</span>
+          </button>
+          <button data-tab="analytics" onclick="switchTab('analytics')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Thống kê 7 ngày</span>
+          </button>
+          <button data-tab="history" onclick="switchTab('history')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+            <i data-lucide="history" class="w-4 h-4"></i><span>Lịch sử bài giải</span>
+            <span id="historyCountBadge" class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">0</span>
+          </button>
+        </nav>
+
+        <div class="clay-inset rounded-2xl p-3.5 flex flex-col gap-2 cursor-pointer" onclick="switchTab('motivation')">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div id="sbLevelNum" class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center font-extrabold text-xs">1</div>
+              <div>
+                <div id="sbLevelTitle" class="text-xs font-extrabold text-slate-800 leading-none">Tân binh Pijma</div>
+                <div id="sbXpText" class="text-[10px] font-semibold text-blue-600 mt-0.5">0 / 100 XP</div>
+              </div>
+              </div>
+            <span id="sbRankPill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Đồng</span>
+          </div>
+          <div class="h-2.5 w-full bg-white rounded-full overflow-hidden p-0.5">
+            <div id="sbXpBar" class="bar-fill h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400" style="width:4%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/70 flex flex-col gap-1.5">
+        <button onclick="openAuthModal()" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+          <i data-lucide="user-circle-2" class="w-4 h-4 text-blue-600"></i>
+          <span id="sidebarAuthLabel" class="truncate">Đăng nhập / Lưu Rank</span>
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold text-slate-700 w-full text-left">
+          <i data-lucide="settings" class="w-4 h-4"></i><span>Cài đặt</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4 pb-24 lg:pb-6">
+      <header class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/80 text-slate-700" aria-label="Mở menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Tổng quan học tập</h1>
+            <p id="pageSubtitle" class="text-xs text-slate-500 truncate hidden sm:block">Giải thẳng vào vấn đề, chuẩn xác và dễ hiểu</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="switchTab('motivation')" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/70 text-xs font-bold text-amber-700 clay-pill">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span id="hdrXpBadge">Đồng • Lv.1 • 0 XP</span>
+          </button>
+          <button onclick="openAuthModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-white text-xs font-bold text-slate-700 clay-pill">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span id="hdrAuthLabel" class="hidden sm:inline">Đăng nhập</span>
+          </button>
+          <button onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-white/90 border border-white text-slate-700 clay-pill" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <i id="hdrThemeIcon" data-lucide="moon" class="w-4 h-4 text-blue-600"></i>
+          </button>
+          <button onclick="switchTab('settings')" data-hdr-settings class="p-2.5 rounded-2xl bg-white/90 border border-white text-slate-700 clay-pill" title="Cài đặt" aria-label="Mở cài đặt">
+            <i data-lucide="settings" class="w-4 h-4 text-blue-600"></i>
+          </button>
+          <button onclick="switchTab('photo')" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-500/30">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Chụp bài ngay</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab: Dashboard -->
+      <section id="tab-dashboard" class="tab-section flex flex-col gap-4 animate-fade-slide">
+        <div class="glass-card px-5 py-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="quote" class="w-4 h-4"></i>
+            </div>
+            <p id="dailyQuoteText" class="text-xs sm:text-sm font-semibold text-slate-800 truncate sm:whitespace-normal">“Mỗi bài tập bạn giải hôm nay là một bậc thang đưa bạn đến phiên bản giỏi hơn ngày mai.”</p>
+          </div>
+          <button onclick="refreshQuote()" class="p-2.5 rounded-2xl bg-blue-50 text-blue-600 clay-pill shrink-0" title="Đổi câu nói">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-8 rounded-3xl p-6 sm:p-7 text-white relative overflow-hidden shadow-xl shadow-blue-500/20 bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500">
+            <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-3">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Pijma AI
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chào bạn, cùng Pijma giải nhanh hôm nay</h2>
+                <p class="text-blue-100 text-sm mt-2 max-w-md">Chụp đề bài hoặc nhập câu hỏi. Đi thẳng vào trọng tâm, đáp án chuẩn xác, không lòng vòng.</p>
+                <div class="flex flex-wrap gap-2.5 mt-5">
+                  <button onclick="switchTab('photo')" class="px-4 py-2.5 rounded-2xl bg-white text-blue-700 font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="camera" class="w-4 h-4"></i> Chụp bài ngay
+                  </button>
+                  <button onclick="switchTab('text')" class="px-4 py-2.5 rounded-2xl bg-white/20 text-white font-semibold text-sm border border-white/30 flex items-center gap-2">
+                    <i data-lucide="pen-line" class="w-4 h-4"></i> Nhập đề
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col items-center bg-white/15 border border-white/25 rounded-3xl p-4 shrink-0">
+                <div class="relative w-28 h-28 flex items-center justify-center">
+                  <svg class="w-full h-full" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10" />
+                    <circle id="heroProgressRing" class="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="heroProgressText" class="text-2xl font-extrabold leading-none">0%</span>
+                    <span class="text-[10px] text-blue-100 mt-1">Mục tiêu tuần</span>
+                  </div>
+                </div>
+                <div id="heroGoalSub" class="text-[11px] font-semibold text-blue-50 mt-2">0 / 20 bài</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-4 glass-card p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-xs font-semibold text-blue-600 uppercase">Hôm nay</div>
+                <div id="calMonthYear" class="text-lg font-bold text-slate-900 mt-0.5">Tháng --, ----</div>
+              </div>
+              <div class="px-3 py-1.5 rounded-2xl bg-orange-50 border border-orange-200/60 flex items-center gap-1.5">
+                <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+                <span id="streakCount" class="text-xs font-bold text-orange-700">1 ngày liên tiếp</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center" id="miniCalendarDays"></div>
+            <div class="p-3 rounded-2xl clay-inset flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div id="calTodayBadge" class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">--</div>
+                <div>
+                  <div class="text-xs font-bold text-slate-800">Mẹo học nhanh</div>
+                  <div class="text-[11px] text-slate-500">Chụp thẳng góc, đủ sáng</div>
+                </div>
+              </div>
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="glass-card glass-card-hover p-5">
+            <div class="text-xs font-semibold text-slate-500">Bài đã giải</div>
+            <div id="kpiSolved" class="text-3xl font-extrabold text-slate-900 mt-2">0</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5">
+            <div class="text-xs font-semibold text-slate-500">Độ chính xác</div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-2">98.6%</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5">
+            <div class="text-xs font-semibold text-slate-500">Môn nổi bật</div>
+            <div id="kpiTopSubject" class="text-2xl font-extrabold text-slate-900 mt-2 truncate">Toán học</div>
+          </div>
+          <div class="glass-card glass-card-hover p-5">
+            <div class="text-xs font-semibold text-slate-500">Thời gian tiết kiệm</div>
+            <div id="kpiTimeSaved" class="text-3xl font-extrabold text-slate-900 mt-2">0 phút</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Tất cả môn học phổ thông</h3>
+              <p class="text-xs text-slate-500">Chọn môn để mở khung giải bài</p>
+            </div>
+            <button onclick="switchTab('text')" class="text-xs font-semibold text-blue-600 flex items-center gap-1">Mở khung giải <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+          <div id="allSubjectsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- Tab: Photo -->
+      <section id="tab-photo" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-5 glass-card p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Ảnh đề bài</h2>
+                <p class="text-xs text-slate-500">Chụp trực tiếp hoặc tải ảnh</p>
+              </div>
+              <button onclick="openCameraModal()" class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> Mở Camera
+              </button>
+            </div>
+
+            <div id="dropZone" onclick="if(!currentImageData) document.getElementById('photoInput').click()" class="rounded-2xl border-2 border-dashed border-blue-300 bg-white/55 min-h-[230px] flex flex-col items-center justify-center p-4 text-center cursor-pointer overflow-hidden">
+              <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+              <div id="dropPlaceholder" class="flex flex-col items-center gap-2">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center"><i data-lucide="upload-cloud" class="w-7 h-7"></i></div>
+                <div class="text-sm font-bold text-slate-800">Kéo thả hoặc nhấn để chọn ảnh</div>
+                <div class="text-xs text-slate-500">JPG, PNG, WEBP</div>
+              </div>
+              <img id="photoPreview" alt="Xem trước" class="hidden max-h-[290px] w-auto rounded-xl object-contain" />
+            </div>
+
+            <div id="photoControls" class="hidden flex items-center justify-between gap-2">
+              <div class="flex gap-1.5">
+                <button onclick="rotatePreviewImage()" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-semibold">Xoay</button>
+                <button onclick="document.getElementById('photoInput').click()" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-semibold">Đổi ảnh</button>
+              </div>
+              <button onclick="clearPhoto()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold">Xóa</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Môn học</label>
+                <select id="photoSubject" class="subject-select w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm font-medium"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Ghi chú thêm</label>
+                <input id="photoNote" type="text" placeholder="VD: Chỉ giải câu 2..." class="w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm" />
+              </div>
+              </div>
+
+            <button id="btnSolvePhoto" onclick="solvePhotoProblem()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Giải bài ngay
+            </button>
+          </div>
+
+          <div class="xl:col-span-7 glass-card p-5 flex flex-col gap-4 min-h-[420px]">
+            <div class="flex items-center justify-between pb-3 border-b border-white/80">
+              <h2 class="text-base font-bold text-slate-900">Lời giải từ Pijma</h2>
+              <div id="photoResultActions" class="hidden flex gap-1.5">
+                <button onclick="copySolution('photoResultText')" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-semibold">Sao chép</button>
+                <button onclick="saveCurrentPhotoToHistory(true)" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-semibold">Lưu</button>
+              </div>
+            </div>
+            <div id="photoResultEmpty" class="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-500 text-xs">Chưa có bài giải nào.</div>
+            <div id="photoResultApiPrompt" class="hidden flex-1 flex flex-col items-center justify-center text-center p-5 gap-3">
+              <div class="text-sm font-bold text-slate-800">Chưa có Gemini API Key</div>
+              <p class="text-xs text-slate-500 max-w-sm">Nhập API Key (lấy miễn phí tại Google AI Studio) để Pijma giải bài trực tiếp trên Netlify.</p>
+              <div class="flex w-full max-w-sm gap-2">
+                <input id="quickApiKeyPhoto" type="password" placeholder="AQ... hoặc AIza..." class="flex-1 px-3.5 py-2 rounded-xl clay-inset text-sm" />
+                <button onclick="saveQuickApiKey('quickApiKeyPhoto')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Lưu & Giải</button>
+              </div>
+            </div>
+            <div id="photoResultLoading" class="hidden flex-1 flex flex-col gap-3 p-2">
+              <div class="h-5 rounded-xl shimmer w-2/5"></div>
+              <div class="h-4 rounded-lg shimmer w-full"></div>
+              <div class="h-4 rounded-lg shimmer w-4/5"></div>
+            </div>
+            <div id="photoResultWrap" class="hidden flex-1 flex flex-col justify-between gap-4">
+              <div id="photoResultText" class="solution-content overflow-y-auto max-h-[420px]"></div>
+              <div class="pt-3 border-t border-white/80 flex gap-2">
+                <input id="photoFollowUp" type="text" placeholder="Hỏi thêm..." onkeydown="if(event.key==='Enter') askFollowUp('photo')" class="flex-1 px-3.5 py-2.5 rounded-xl clay-inset text-sm" />
+                <button onclick="askFollowUp('photo')" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Hỏi thêm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Text -->
+      <section id="tab-text" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-5 glass-card p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">Nhập đề bài trực tiếp</h2>
+              <button onclick="clearTextInput()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200/60 text-xs font-bold flex items-center gap-1.5 shrink-0" title="Xóa nội dung nhập cũ">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa đề cũ
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <select id="textSubject" onchange="updateTextPlaceholder()" class="subject-select px-3.5 py-2.5 rounded-2xl clay-inset text-sm font-medium"></select>
+              <select id="textMode" class="px-3.5 py-2.5 rounded-2xl clay-inset text-sm font-medium">
+                <option value="standard">Từng bước dễ hiểu</option>
+                <option value="concise">Ngắn gọn nhất</option>
+                <option value="answer_only">Chỉ đáp án</option>
+              </select>
+            </div>
+            <textarea id="textProblemInput" rows="6" placeholder="Ví dụ: Giải phương trình 2x^2 - 5x + 2 = 0" class="w-full p-3.5 rounded-2xl clay-inset text-sm resize-none"></textarea>
+            <div class="flex gap-2">
+              <button id="btnSolveText" onclick="solveTextProblem()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-sm shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4"></i> Giải nhanh ngay
+              </button>
+              <button onclick="clearTextInput()" class="px-4 py-3 rounded-2xl bg-white/90 border text-slate-700 font-bold text-sm flex items-center justify-center gap-1.5 shrink-0" title="Xóa đề và nhập mới">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Xóa
+              </button>
+            </div>
+          </div>
+          <div class="xl:col-span-7 glass-card p-5 flex flex-col gap-4 min-h-[420px]">
+            <div class="flex items-center justify-between pb-3 border-b border-white/80">
+              <h2 class="text-base font-bold text-slate-900">Kết quả giải nhanh</h2>
+              <button id="textResultActions" onclick="copySolution('textResultText')" class="hidden px-3 py-1.5 rounded-xl bg-white border text-xs font-semibold">Sao chép</button>
+            </div>
+            <div id="textResultEmpty" class="flex-1 flex items-center justify-center text-slate-500 text-xs">Nhập đề để xem kết quả.</div>
+            <div id="textResultApiPrompt" class="hidden flex-1 flex flex-col items-center justify-center text-center p-5 gap-3">
+              <div class="text-sm font-bold text-slate-800">Chưa có Gemini API Key</div>
+              <p class="text-xs text-slate-500 max-w-sm">Nhập API Key để Pijma giải nhanh ngay trên trình duyệt.</p>
+              <div class="flex w-full max-w-sm gap-2">
+                <input id="quickApiKeyText" type="password" placeholder="AQ... hoặc AIza..." class="flex-1 px-3.5 py-2 rounded-xl clay-inset text-sm" />
+                <button onclick="saveQuickApiKey('quickApiKeyText')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Lưu & Giải</button>
+              </div>
+            </div>
+            <div id="textResultLoading" class="hidden flex-1 flex flex-col gap-3 p-2">
+              <div class="h-5 rounded-xl shimmer w-1/3"></div>
+              <div class="h-4 rounded-lg shimmer w-full"></div>
+            </div>
+            <div id="textResultWrap" class="hidden flex-1 flex flex-col justify-between gap-4">
+              <div id="textResultText" class="solution-content overflow-y-auto max-h-[420px]"></div>
+              <div class="pt-3 border-t border-white/80 flex gap-2">
+                <input id="textFollowUp" type="text" placeholder="Hỏi tiếp..." onkeydown="if(event.key==='Enter') askFollowUp('text')" class="flex-1 px-3.5 py-2.5 rounded-xl clay-inset text-sm" />
+                <button onclick="askFollowUp('text')" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Hỏi tiếp</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Motivation & Rank -->
+      <section id="tab-motivation" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-7 glass-card p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div id="motLevelNum" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center font-extrabold text-xl">1</div>
+                <div>
+                  <h2 id="motLevelTitle" class="text-xl font-extrabold text-slate-900">Tân binh Pijma</h2>
+                  <p id="motXpSummary" class="text-xs text-slate-500">Tổng tích lũy: 0 XP</p>
+                </div>
+              </div>
+              <span id="currentRankBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Hạng hiện tại: Đồng</span>
+            </div>
+            <div class="h-3.5 w-full clay-inset rounded-full p-0.5 overflow-hidden">
+              <div id="rankProgressBar" class="bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 via-sky-500 to-rose-500" style="width:4%"></div>
+            </div>
+            <div class="flex justify-between text-xs font-bold">
+              <span id="rankNextLabel" class="text-slate-600">Cần 100 XP để lên hạng Bạc</span>
+              <span id="rankProgressPct" class="text-blue-600">0%</span>
+            </div>
+            <div id="rankRoadmapGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-1"></div>
+          </div>
+
+          <div class="xl:col-span-5 glass-card p-6 flex flex-col items-center justify-between text-center gap-4">
+            <div class="w-full flex items-center justify-between">
+              <div class="text-left">
+                <h3 class="text-base font-bold text-slate-900">Đồng hồ Pomodoro</h3>
+                <p id="pomoModeLabel" class="text-xs text-blue-600 font-semibold">Phiên học 25 phút (+40 XP)</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button onclick="setPomoMode('focus')" id="pomoBtnFocus" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Học</button>
+                <button onclick="setPomoMode('break')" id="pomoBtnBreak" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold">Nghỉ</button>
+              </div>
+            </div>
+            <div id="pomoTimeDisplay" class="text-5xl font-extrabold text-slate-900 my-4">25:00</div>
+            <div class="flex items-center gap-3 w-full">
+              <button onclick="togglePomoTimer()" id="pomoStartBtn" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-400 text-white font-bold text-sm">Bắt đầu</button>
+              <button onclick="resetPomoTimer()" class="p-3 rounded-2xl clay-inset text-slate-600"><i data-lucide="rotate-ccw" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Analytics -->
+      <section id="tab-analytics" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="glass-card p-5"><div class="text-xs text-slate-500">Tổng số bài</div><div id="statTotal" class="text-3xl font-extrabold mt-1">0</div></div>
+          <div class="glass-card p-5"><div class="text-xs text-slate-500">Bài giải bằng ảnh</div><div id="statPhoto" class="text-3xl font-extrabold text-blue-600 mt-1">0</div></div>
+          <div class="glass-card p-5"><div class="text-xs text-slate-500">Bài nhập văn bản</div><div id="statText" class="text-3xl font-extrabold text-sky-600 mt-1">0</div></div>
+          <div class="glass-card p-5"><div class="text-xs text-slate-500">Số môn đã học</div><div id="statSubjects" class="text-3xl font-extrabold text-indigo-600 mt-1">0</div></div>
+        </div>
+        <div class="glass-card p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Số bài đã giải 7 ngày qua</h3>
+          <div id="barChartContainer" class="flex items-end justify-between gap-2 sm:gap-4 h-52 pt-4"></div>
+        </div>
+      </section>
+
+      <!-- Tab: History -->
+      <section id="tab-history" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="glass-card p-4 flex flex-col sm:flex-row gap-3 justify-between">
+          <div class="flex flex-wrap gap-2 flex-1">
+            <input id="historySearch" type="text" oninput="renderHistory()" placeholder="Tìm trong lịch sử..." class="flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl clay-inset text-sm" />
+            <select id="historyFilterSubject" onchange="renderHistory()" class="px-3.5 py-2.5 rounded-xl clay-inset text-sm font-medium"></select>
+          </div>
+          <button onclick="clearAllHistory()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Xóa tất cả</button>
+        </div>
+        <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Tab: Settings -->
+      <section id="tab-settings" class="tab-section hidden flex-col gap-4 animate-fade-slide">
+        <div class="glass-card p-6 max-w-2xl flex flex-col gap-4">
+          <h3 class="text-base font-bold text-slate-900">Cài đặt Pijma</h3>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">API Key (dùng khi chạy công khai trên Netlify)</label>
+            <div class="flex gap-2">
+              <input id="settingApiKey" type="password" oninput="updateSetting('apiKey', this.value.trim())" placeholder="AQ... hoặc AIza..." class="flex-1 px-3.5 py-2.5 rounded-2xl clay-inset text-sm" />
+              <button onclick="testGeminiApiKey()" class="px-4 py-2.5 rounded-2xl bg-blue-600 text-white text-xs font-bold shrink-0">Kiểm tra API</button>
+            </div>
+            <p id="apiStatusText" class="text-[11px] text-slate-500 mt-1.5">Lưu cục bộ trên trình duyệt của bạn.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Môn học mặc định</label>
+            <select id="settingDefaultSubject" onchange="updateSetting('defaultSubject', this.value)" class="subject-select w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm font-medium"></select>
+          </div>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl clay-inset cursor-pointer">
+            <span class="text-sm font-semibold">Giao diện tối (Dark Mode)</span>
+            <input id="settingDarkMode" type="checkbox" onchange="updateSetting('darkMode', this.checked)" class="w-5 h-5 accent-blue-600" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl clay-inset cursor-pointer">
+            <span class="text-sm font-semibold">Hiệu ứng chuyển động mượt</span>
+            <input id="settingAnimations" type="checkbox" onchange="updateSetting('animations', this.checked)" class="w-5 h-5 accent-blue-600" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl clay-inset cursor-pointer">
+            <span class="text-sm font-semibold">Tự động lưu lịch sử</span>
+            <input id="settingAutoSave" type="checkbox" onchange="updateSetting('autoSave', this.checked)" class="w-5 h-5 accent-blue-600" />
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="lg:hidden fixed bottom-3 left-3 right-3 glass-panel rounded-2xl px-2 py-1.5 flex items-center justify-around z-50">
+    <button onclick="switchTab('dashboard')" data-mob="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-blue-600"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-[10px] font-bold">Trang chủ</span></button>
+    <button onclick="switchTab('photo')" data-mob="photo" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500"><i data-lucide="camera" class="w-5 h-5"></i><span class="text-[10px] font-bold">Chụp</span></button>
+    <button onclick="switchTab('text')" data-mob="text" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500"><i data-lucide="zap" class="w-5 h-5"></i><span class="text-[10px] font-bold">Nhập</span></button>
+    <button onclick="switchTab('motivation')" data-mob="motivation" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500"><i data-lucide="trophy" class="w-5 h-5"></i><span class="text-[10px] font-bold">Rank</span></button>
+    <button onclick="switchTab('settings')" data-mob="settings" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-slate-500"><i data-lucide="settings" class="w-5 h-5"></i><span class="text-[10px] font-bold">Cài đặt</span></button>
+  </nav>
+
+  <!-- Camera Modal -->
+  <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl w-full max-w-lg p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i data-lucide="camera" class="w-5 h-5 text-blue-600"></i> Chụp đề bài trực tiếp</h3>
+        <button onclick="closeCameraModal()" class="p-2 rounded-xl bg-white/80 text-slate-700" aria-label="Đóng camera"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] flex items-center justify-center">
+        <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <div id="cameraError" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-slate-900/95 text-white gap-3">
+          <i data-lucide="camera-off" class="w-10 h-10 text-rose-400"></i>
+          <div class="text-sm font-bold">Không thể mở camera</div>
+          <p id="cameraErrorMsg" class="text-xs text-slate-300">Hãy cấp quyền camera cho trình duyệt hoặc chọn ảnh có sẵn.</p>
+          <button onclick="document.getElementById('photoInput').click(); closeCameraModal();" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Chọn ảnh từ máy</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="switchCameraFacing()" class="px-4 py-2.5 rounded-xl bg-white text-slate-800 text-xs font-bold">Đổi camera</button>
+        <button onclick="captureCameraFrame()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 text-white text-sm font-bold">Chụp ảnh</button>
+      </div>
+      <canvas id="cameraCanvas" class="hidden"></canvas>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl w-full max-w-md p-6 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Tài khoản Pijma</h3>
+        <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-white/80"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="authFormView" class="flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl clay-inset">
+          <button id="authTabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Đăng nhập</button>
+          <button id="authTabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-slate-600 text-xs font-bold">Đăng ký</button>
+        </div>
+        <div id="authNameWrap" class="hidden">
+          <input id="authDisplayName" type="text" placeholder="VD: Thanh Phong" class="w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm" />
+        </div>
+        <input id="authUsername" type="email" autocomplete="email" placeholder="abcd@gmail.com" class="w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm" />
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mật khẩu" class="w-full px-3.5 py-2.5 rounded-2xl clay-inset text-sm" />
+        <p id="authError" class="hidden text-xs font-semibold text-rose-600"></p>
+        <button onclick="submitAuth()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-sm">Xác nhận</button>
+      </div>
+      <div id="authProfileView" class="hidden flex-col gap-3">
+        <div class="clay-inset rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div id="profileName" class="text-sm font-extrabold">Học sinh</div>
+            <div id="profileUser" class="text-xs text-slate-500">@user</div>
+          </div>
+          <span id="profileRankBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Đồng</span>
+        </div>
+        <button onclick="logoutAccount()" class="w-full py-2.5 rounded-2xl bg-rose-50 text-rose-600 font-bold text-sm">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 right-5 z-[60] hidden items-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Đã lưu</span>
+  </div>
+
+  <script>
+    const RANKS = [
+      { name: 'Đồng', minXp: 0, grad: 'from-amber-700 to-orange-500', pill: 'bg-amber-100 text-amber-800' },
+      { name: 'Bạc', minXp: 100, grad: 'from-slate-400 to-slate-600', pill: 'bg-slate-200 text-slate-800' },
+      { name: 'Vàng', minXp: 250, grad: 'from-yellow-400 to-amber-500', pill: 'bg-yellow-100 text-yellow-800' },
+      { name: 'Bạch Kim', minXp: 500, grad: 'from-cyan-400 to-teal-500', pill: 'bg-cyan-100 text-cyan-800' },
+      { name: 'Kim Cương', minXp: 900, grad: 'from-sky-400 to-blue-600', pill: 'bg-blue-100 text-blue-800' },
+      { name: 'Cao Thủ', minXp: 1500, grad: 'from-purple-500 to-indigo-600', pill: 'bg-purple-100 text-purple-800' },
+      { name: 'Ruby', minXp: 2500, grad: 'from-rose-500 to-red-600', pill: 'bg-rose-100 text-rose-700' },
+    ];
+    const ALL_SUBJECTS = [
+      { id: 'Tự động nhận diện', name: 'Tự động', icon: 'sparkles' },
+      { id: 'Toán học', name: 'Toán học', icon: 'sigma' },
+      { id: 'Ngữ văn', name: 'Ngữ văn', icon: 'book-open' },
+      { id: 'Tiếng Anh', name: 'Tiếng Anh', icon: 'languages' },
+      { id: 'Vật lý', name: 'Vật lý', icon: 'atom' },
+      { id: 'Hóa học', name: 'Hóa học', icon: 'flask-conical' },
+      { id: 'Sinh học', name: 'Sinh học', icon: 'dna' },
+      { id: 'Lịch sử', name: 'Lịch sử', icon: 'landmark' },
+      { id: 'Địa lý', name: 'Địa lý', icon: 'globe-2' },
+      { id: 'Tin học', name: 'Tin học', icon: 'code-2' },
+      { id: 'GDCD / KT&PL', name: 'GDCD / KT&PL', icon: 'scale' },
+      { id: 'Công nghệ', name: 'Công nghệ', icon: 'cpu' },
+      { id: 'Âm nhạc & Mỹ thuật', name: 'Nghệ thuật', icon: 'palette' },
+      { id: 'Ngoại ngữ khác', name: 'Ngoại ngữ khác', icon: 'message-circle' },
+    ];
+    const SUBJECT_PLACEHOLDERS = {
+      'Tự động nhận diện': 'Nhập đề bài bất kỳ hoặc ví dụ: Giải phương trình 2x^2 - 5x + 2 = 0',
+      'Toán học': 'VD: Giải phương trình 2x^2 - 5x + 2 = 0 hoặc tính (15 + 5) * 3',
+      'Ngữ văn': 'VD: Phân tích hình ảnh người lái đò trong đoạn trích Sông Đà...',
+      'Tiếng Anh': 'VD: Chia thì đúng: She (go) ___ to school yesterday. / Dịch câu...',
+      'Vật lý': 'VD: Một vật rơi tự do từ độ cao 20m, tính vận tốc khi chạm đất (g = 10 m/s²)',
+      'Hóa học': 'VD: Cân bằng phương trình Fe + HCl -> FeCl2 + H2 và tính số mol...',
+      'Sinh học': 'VD: Giải thích cơ chế nhân đôi ADN và vai trò của enzim ADN pôlimeraza',
+      'Lịch sử': 'VD: Nêu nguyên nhân thắng lợi và ý nghĩa lịch sử của Cách mạng tháng Tám 1945',
+      'Địa lý': 'VD: Trình bày đặc điểm khí hậu nhiệt đới ẩm gió mùa của Việt Nam',
+      'Tin học': 'VD: Viết thuật toán hoặc code Python kiểm tra số nguyên tố',
+      'GDCD / KT&PL': 'VD: Phân biệt cung và cầu trong nền kinh tế thị trường',
+      'Công nghệ': 'VD: Trình bày nguyên lý hoạt động của động cơ đốt trong 4 kỳ',
+      'Âm nhạc & Mỹ thuật': 'VD: Nêu đặc điểm chính của trường phái hội họa Ấn tượng',
+      'Ngoại ngữ khác': 'VD: Dịch câu và giải thích ngữ pháp câu bạn muốn hỏi...'
+    };
+
+    function updateTextPlaceholder() {
+      const sel = document.getElementById('textSubject');
+      const ta = document.getElementById('textProblemInput');
+      if (!sel || !ta) return;
+      ta.placeholder = SUBJECT_PLACEHOLDERS[sel.value] || 'Nhập đề bài của bạn...';
+    }
+
+    function clearTextInput() {
+      const ta = document.getElementById('textProblemInput');
+      if (ta) {
+        ta.value = '';
+        ta.focus();
+      }
+      currentTextContext = { subject: '', question: '', answer: '' };
+      const empty = document.getElementById('textResultEmpty');
+      const wrap = document.getElementById('textResultWrap');
+      const apiPrompt = document.getElementById('textResultApiPrompt');
+      const actions = document.getElementById('textResultActions');
+      const loading = document.getElementById('textResultLoading');
+      if (empty) empty.classList.remove('hidden');
+      if (wrap) wrap.classList.add('hidden');
+      if (apiPrompt) apiPrompt.classList.add('hidden');
+      if (actions) actions.classList.add('hidden');
+      if (loading) loading.classList.add('hidden');
+      showToast('Đã xóa đề cũ');
+    }
+
+    const QUOTES = [
+      '“Mỗi bài tập bạn giải hôm nay là một bậc thang đưa bạn đến phiên bản giỏi hơn ngày mai.”',
+      '“Hiểu bản chất một bài khó giá trị hơn làm thuộc lòng mười bài dễ.”',
+      '“Tập trung 25 phút không phân tâm hiệu quả hơn nhiều giờ lướt điện thoại.”'
+    ];
+
+    let currentUser = localStorage.getItem('pijma_user_v2') || null;
+    let authMode = 'login';
+    const DEFAULT_API_KEY = '';
+    const DEFAULT_API_MODEL = 'gemini-2.5-flash';
+    let settings = JSON.parse(localStorage.getItem('pijma_settings_v2') || 'null') || {
+      apiKey: DEFAULT_API_KEY, defaultSubject: 'Tự động nhận diện', solveMode: 'standard', animations: true, autoSave: true, darkMode: false
+    };
+    let historyList = [];
+    let game = { xp: 0, streak: 1, pomoCompleted: 0 };
+    let quoteIdx = 0;
+
+    let cameraStream = null;
+    let currentFacingMode = 'environment';
+    let currentImageData = null;
+    let currentImageRotation = 0;
+    let currentPhotoContext = { subject: '', answer: '', note: '' };
+    let currentTextContext = { subject: '', question: '', answer: '' };
+
+    function scopedKey(k) { return currentUser ? `${k}_${currentUser}` : k; }
+    function loadScopedState() {
+      historyList = JSON.parse(localStorage.getItem(scopedKey('pijma_hist_v2')) || '[]');
+      game = JSON.parse(localStorage.getItem(scopedKey('pijma_game_v2')) || 'null') || { xp: 0, streak: 1, pomoCompleted: 0 };
+    }
+    function saveScopedState() {
+      localStorage.setItem(scopedKey('pijma_hist_v2'), JSON.stringify(historyList));
+      localStorage.setItem(scopedKey('pijma_game_v2'), JSON.stringify(game));
+    }
+    function updateSetting(k, v) {
+      settings[k] = v;
+      localStorage.setItem('pijma_settings_v2', JSON.stringify(settings));
+      applyThemeAndMotion();
+      if (k === 'apiKey') {
+        const el = document.getElementById('settingApiKey');
+        if (el && el.value !== v) el.value = v;
+        updateApiStatusUI();
+      }
+    }
+
+    function applyThemeAndMotion() {
+      const isDark = !!settings.darkMode;
+      document.body.classList.toggle('dark-mode', isDark);
+      document.body.classList.toggle('no-anim', !settings.animations);
+      const darkCheckbox = document.getElementById('settingDarkMode');
+      if (darkCheckbox && darkCheckbox.checked !== isDark) darkCheckbox.checked = isDark;
+      const icon = document.getElementById('hdrThemeIcon');
+      if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      updateSetting('darkMode', !settings.darkMode);
+      showToast(settings.darkMode ? 'Đã bật giao diện tối' : 'Đã bật giao diện sáng');
+    }
+
+    function updateApiStatusUI() {
+      const st = document.getElementById('apiStatusText');
+      if (!st) return;
+      st.textContent = settings.apiKey
+        ? 'Đã cấu hình API Key (sẵn sàng giải bài).'
+        : 'Chưa có API Key — hãy nhập AQ... hoặc AIza... để giải bài trên Netlify.';
+      st.className = settings.apiKey ? 'text-[11px] font-semibold text-emerald-700 mt-1.5' : 'text-[11px] text-slate-500 mt-1.5';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function toggleMobileSidebar(show) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (!sb || !bd) return;
+      if (show) {
+        sb.classList.remove('-translate-x-[120%]');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-[120%]');
+        bd.classList.add('hidden');
+      }
+    }
+
+    const TAB_META = {
+      dashboard: { title: 'Tổng quan học tập', sub: 'Giải thẳng vào vấn đề, chuẩn xác và dễ hiểu' },
+      photo: { title: 'Chụp & Giải bài', sub: 'Chụp trực tiếp hoặc tải ảnh đề bài' },
+      text: { title: 'Nhập đề nhanh', sub: 'Giải nhanh từng bước, ngắn gọn hoặc chỉ đáp án' },
+      motivation: { title: 'Rank & Tập trung', sub: 'Lộ trình Đồng → Ruby và đồng hồ Pomodoro' },
+      analytics: { title: 'Thống kê 7 ngày', sub: 'Theo dõi nhịp độ giải bài hằng tuần' },
+      history: { title: 'Lịch sử bài giải', sub: 'Tìm lại các bài đã giải và lưu trữ' },
+      settings: { title: 'Cài đặt', sub: 'API Key, môn mặc định và tùy chọn giao diện' }
+    };
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('[data-hdr-settings]').forEach(btn => {
+        btn.classList.toggle('ring-2', tab === 'settings');
+        btn.classList.toggle('ring-blue-500', tab === 'settings');
+      });
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.mob === tab;
+        btn.classList.toggle('text-blue-600', active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+
+      const meta = TAB_META[tab] || TAB_META.dashboard;
+      const tEl = document.getElementById('pageTitle');
+      const sEl = document.getElementById('pageSubtitle');
+      if (tEl) tEl.textContent = meta.title;
+      if (sEl) sEl.textContent = meta.sub;
+
+      if (tab === 'history') renderHistory();
+      if (tab === 'analytics') renderAnalytics();
+      toggleMobileSidebar(false);
+    }
+
+    function refreshQuote() {
+      quoteIdx = (quoteIdx + 1) % QUOTES.length;
+      const el = document.getElementById('dailyQuoteText');
+      if (el) el.textContent = QUOTES[quoteIdx];
+    }
+
+    function getRank(xp) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) idx = i;
+      }
+      const cur = RANKS[idx];
+      const next = RANKS[idx + 1] || null;
+      const pct = next
+        ? Math.max(4, Math.min(100, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100)))
+        : 100;
+      return { idx, cur, next, pct };
+    }
+
+    function addXP(amount, reason) {
+      game.xp = (game.xp || 0) + amount;
+      saveScopedState();
+      renderAllStats();
+      showToast(`+${amount} XP • ${reason || 'Hoàn thành'}`);
+    }
+
+    function renderAllStats() {
+      const xp = game.xp || 0;
+      const level = Math.floor(xp / 100) + 1;
+      const inLevelXp = xp % 100;
+      const { cur, next, pct } = getRank(xp);
+
+      const badge = document.getElementById('historyCountBadge');
+      if (badge) badge.textContent = String(historyList.length);
+
+      const sbLvl = document.getElementById('sbLevelNum');
+      const sbXp = document.getElementById('sbXpText');
+      const sbRank = document.getElementById('sbRankPill');
+      const sbBar = document.getElementById('sbXpBar');
+      if (sbLvl) sbLvl.textContent = String(level);
+      if (sbXp) sbXp.textContent = `${inLevelXp} / 100 XP`;
+      if (sbRank) {
+        sbRank.textContent = cur.name;
+        sbRank.className = `px-2 py-0.5 rounded-full text-[10px] font-extrabold ${cur.pill}`;
+      }
+      if (sbBar) sbBar.style.width = `${Math.max(4, inLevelXp)}%`;
+
+      const hdrXp = document.getElementById('hdrXpBadge');
+      if (hdrXp) hdrXp.textContent = `${cur.name} • Lv.${level} • ${xp} XP`;
+
+      const motLvl = document.getElementById('motLevelNum');
+      const motXp = document.getElementById('motXpSummary');
+      const curRankBadge = document.getElementById('currentRankBadge');
+      const rankBar = document.getElementById('rankProgressBar');
+      const rankNext = document.getElementById('rankNextLabel');
+      const rankPct = document.getElementById('rankProgressPct');
+      if (motLvl) motLvl.textContent = String(level);
+      if (motXp) motXp.textContent = `Tổng tích lũy: ${xp} XP`;
+      if (curRankBadge) {
+        curRankBadge.textContent = `Hạng hiện tại: ${cur.name}`;
+        curRankBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold ${cur.pill}`;
+      }
+      if (rankBar) rankBar.style.width = `${pct}%`;
+      if (rankNext) rankNext.textContent = next ? `Cần ${next.minXp - xp} XP để lên hạng ${next.name}` : 'Đã đạt hạng cao nhất Ruby!';
+      if (rankPct) rankPct.textContent = `${pct}%`;
+
+      const roadmap = document.getElementById('rankRoadmapGrid');
+      if (roadmap) {
+        roadmap.innerHTML = RANKS.map((r, i) => {
+          const unlocked = xp >= r.minXp;
+          return `<div class="p-2.5 rounded-2xl text-center ${unlocked ? 'bg-white/90 border border-blue-200' : 'bg-white/40 opacity-60'}">
+            <div class="w-8 h-8 mx-auto rounded-xl bg-gradient-to-br ${r.grad} text-white text-[11px] font-extrabold flex items-center justify-center">${i + 1}</div>
+            <div class="text-[11px] font-bold text-slate-800 mt-1.5">${r.name}</div>
+            <div class="text-[10px] text-slate-500">${r.minXp} XP</div>
+          </div>`;
+        }).join('');
+      }
+
+      const goalTarget = 20;
+      const solved = historyList.length;
+      const goalPct = Math.min(100, Math.round((solved / goalTarget) * 100));
+      const ring = document.getElementById('heroProgressRing');
+      if (ring) {
+        const circ = 314.16;
+        ring.style.strokeDashoffset = String(circ - (circ * goalPct) / 100);
+      }
+      const hText = document.getElementById('heroProgressText');
+      const hSub = document.getElementById('heroGoalSub');
+      if (hText) hText.textContent = `${goalPct}%`;
+      if (hSub) hSub.textContent = `${solved} / ${goalTarget} bài`;
+
+      const kpiSolved = document.getElementById('kpiSolved');
+      const kpiTop = document.getElementById('kpiTopSubject');
+      const kpiTime = document.getElementById('kpiTimeSaved');
+      if (kpiSolved) kpiSolved.textContent = String(solved);
+      if (kpiTime) kpiTime.textContent = `${solved * 8} phút`;
+      if (kpiTop) {
+        if (!solved) {
+          kpiTop.textContent = 'Toán học';
+        } else {
+          const counts = {};
+          historyList.forEach(item => { counts[item.subject] = (counts[item.subject] || 0) + 1; });
+          const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Toán học';
+          kpiTop.textContent = top;
+        }
+      }
+    }
+
+    function openCameraModal() {
+      const m = document.getElementById('cameraModal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      startCameraStream();
+    }
+
+    async function startCameraStream() {
+      const video = document.getElementById('cameraVideo');
+      const errBox = document.getElementById('cameraError');
+      const errMsg = document.getElementById('cameraErrorMsg');
+      stopCameraStream();
+      if (errBox) errBox.classList.add('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (errMsg) errMsg.textContent = 'Trình duyệt không hỗ trợ camera trực tiếp. Hãy chọn ảnh có sẵn.';
+        if (errBox) errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: currentFacingMode } },
+          audio: false
+        });
+        if (video) {
+          video.srcObject = cameraStream;
+          await video.play().catch(() => {});
+        }
+      } catch (err) {
+        if (errMsg) {
+          errMsg.textContent = err.name === 'NotAllowedError'
+            ? 'Quyền camera đang bị chặn. Hãy cấp quyền Camera trong cài đặt trang rồi thử lại.'
+            : (err.message || 'Không thể truy cập camera.');
+        }
+        if (errBox) errBox.classList.remove('hidden');
+      }
+    }
+
+    function saveQuickApiKey(inputId) {
+    const val = (document.getElementById(inputId)?.value || '').trim();
+      if (!val) return showToast('Vui lòng nhập API Key hợp lệ');
+      updateSetting('apiKey', val);
+      showToast('Đã lưu API Key');
+      if (inputId === 'quickApiKeyPhoto') solvePhotoProblem();
+      else solveTextProblem();
+    }
+
+    async function testGeminiApiKey() {
+      if (!settings.apiKey) return showToast('Nhập API Key trước khi kiểm tra');
+      const st = document.getElementById('apiStatusText');
+      st.textContent = 'Đang kiểm tra kết nối API...';
+      try {
+        const out = await callGemini([{ text: 'Trả lời đúng 1 từ: OK' }]);
+        st.textContent = `Kết nối thành công (${out.trim().slice(0, 24)})`;
+        st.className = 'text-[11px] font-semibold text-emerald-700 mt-1.5';
+        showToast('API Key hoạt động tốt');
+      } catch (err) {
+        st.textContent = `Lỗi API: ${err.message}`;
+        st.className = 'text-[11px] font-semibold text-rose-600 mt-1.5';
+        showToast('API Key không hợp lệ hoặc hết hạn mức');
+      }
+    }
+    function stopCameraStream() {
+      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+    }
+    function closeCameraModal() {
+      stopCameraStream();
+      const m = document.getElementById('cameraModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function switchCameraFacing() { currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment'; startCameraStream(); }
+    function captureCameraFrame() {
+      const v = document.getElementById('cameraVideo');
+      if (!v.videoWidth) return showToast('Camera chưa sẵn sàng');
+      const c = document.getElementById('cameraCanvas');
+      c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext('2d').drawImage(v, 0, 0);
+      const dataUrl = c.toDataURL('image/jpeg', 0.9);
+      currentImageData = { base64: dataUrl.split(',')[1], mimeType: 'image/jpeg', dataUrl };
+      currentImageRotation = 0;
+      updatePhotoPreview();
+      closeCameraModal();
+      showToast('Đã chụp ảnh đề bài');
+    }
+
+    // Photo & Text Solver
+    function handlePhotoSelected(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        currentImageData = { base64: r.result.split(',')[1], mimeType: f.type || 'image/jpeg', dataUrl: r.result };
+        currentImageRotation = 0;
+        updatePhotoPreview();
+      };
+      r.readAsDataURL(f);
+    }
+    function updatePhotoPreview() {
+      const img = document.getElementById('photoPreview'), ph = document.getElementById('dropPlaceholder'), ctrl = document.getElementById('photoControls');
+      if (currentImageData) {
+        img.src = currentImageData.dataUrl; img.style.transform = `rotate(${currentImageRotation}deg)`;
+        img.classList.remove('hidden'); ph.classList.add('hidden'); ctrl.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden'); ph.classList.remove('hidden'); ctrl.classList.add('hidden');
+      }
+    }
+    function rotatePreviewImage() { currentImageRotation = (currentImageRotation + 90) % 360; updatePhotoPreview(); }
+    function clearPhoto() { currentImageData = null; document.getElementById('photoInput').value = ''; updatePhotoPreview(); }
+
+    function extractTextFromResponse(data) {
+      if (!data) return '';
+      if (typeof data.output_text === 'string' && data.output_text.trim()) return data.output_text.trim();
+      if (Array.isArray(data.outputs)) {
+        const joined = data.outputs.map(o => {
+          if (typeof o === 'string') return o;
+          if (typeof o?.text === 'string') return o.text;
+          if (Array.isArray(o?.content)) return o.content.map(c => c?.text || '').join('');
+          if (typeof o?.content === 'string') return o.content;
+          return '';
+        }).filter(Boolean).join('\n').trim();
+        if (joined) return joined;
+      }
+      if (typeof data?.output?.text === 'string' && data.output.text.trim()) return data.output.text.trim();
+      if (typeof data?.text === 'string' && data.text.trim()) return data.text.trim();
+
+      const parts = data?.candidates?.[0]?.content?.parts;
+      if (Array.isArray(parts)) {
+        const txt = parts.map(p => p?.text || '').filter(Boolean).join('\n').trim();
+        if (txt) return txt;
+      }
+      return '';
+    }
+
+    async function callGemini(parts) {
+      const key = (settings.apiKey || DEFAULT_API_KEY).trim();
+      if (!key) throw new Error('MISSING_API_KEY');
+      const sys = 'Bạn là Pijma - Trí tuệ bài học. Đi thẳng vào vấn đề, không chào hỏi, không lòng vòng, giải chuẩn xác bằng tiếng Việt.';
+
+      const fetchWithTimeout = async (url, options, timeoutMs = 15000) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+
+      const textParts = parts.filter(p => p && typeof p.text === 'string').map(p => p.text).join('\n');
+      const imageParts = parts.filter(p => p && p.inlineData);
+
+      // Nếu là Gemini API Key (AIza...) -> gọi thẳng generateContent với model ổn định
+      if (key.startsWith('AIza')) {
+        const geminiModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        let geminiErr = new Error('Không thể kết nối Gemini API');
+        for (const model of geminiModels) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+            const res = await fetchWithTimeout(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts }],
+                systemInstruction: { parts: [{ text: sys }] },
+                generationConfig: { temperature: 0.2, maxOutputTokens: 1500 }
+              })
+            }, 15000);
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              const txt = extractTextFromResponse(data);
+              if (txt) return txt;
+              geminiErr = new Error(`${model} trả về rỗng`);
+            } else {
+              geminiErr = new Error(data?.error?.message || `${model} HTTP ${res.status}`);
+              if (res.status === 400 || res.status === 401 || res.status === 403) break;
+            }
+          } catch (e) {
+            geminiErr = new Error(e?.name === 'AbortError' ? `${model} quá thời gian chờ` : (e?.message || 'Lỗi mạng'));
+          }
+        }
+        throw geminiErr;
+      }
+
+      // Nếu là khóa dạng AQ... -> ưu tiên gọi Interactions API trước
+      const inputPayload = imageParts.length > 0
+        ? [
+            ...(textParts ? [{ type: 'text', text: `${sys}\n\n${textParts}` }] : []),
+            ...imageParts.map(p => ({
+              type: 'image',
+              inline_data: {
+                mime_type: p.inlineData.mimeType,
+                data: p.inlineData.data
+              }
+            }))
+          ]
+        : `${sys}\n\n${textParts}`;
+
+      let interErrMsg = '';
+      if (key.startsWith('AQ.')) {
+        const interModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro', 'gemini-3.8-flash'];
+        for (const model of interModels) {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const interRes = await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/interactions', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-goog-api-key': key
+                },
+                body: JSON.stringify({
+                  model,
+                  input: inputPayload
+                  })
+              }, 15000);
+
+              const interData = await interRes.json().catch(() => ({}));
+              if (interRes.ok) {
+                const finalText = extractTextFromResponse(interData);
+                if (finalText) return finalText;
+                interErrMsg = `Interactions (${model}) trả về rỗng`;
+                break;
+              } else {
+                const msg = interData?.error?.message || `Interactions (${model}) HTTP ${interRes.status}`;
+                interErrMsg = msg;
+                const isOverloaded = interRes.status === 503 || interRes.status === 429 || /high demand|overload|try again later/i.test(msg);
+                if (isOverloaded && attempt === 0) {
+                  await new Promise(r => setTimeout(r, 800));
+                  continue;
+                }
+                break;
+              }
+            } catch (e) {
+              interErrMsg = e?.name === 'AbortError' ? `Interactions (${model}) quá thời gian chờ` : (e?.message || 'Lỗi kết nối Interactions');
+              break;
+            }
+          }
+        }
+        throw new Error(interErrMsg || 'Tất cả model đang quá tải tạm thời, vui lòng thử lại sau ít giây.');
+      }
+
+      let openaiErrMsg = '';
+      if (key.startsWith('sk-')) {
+        const endpoints = [
+          'https://api.openai.com/v1/chat/completions',
+          'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+        ];
+        const content = [
+          ...(textParts ? [{ type: 'text', text: textParts }] : []),
+          ...imageParts.map(p => ({
+            type: 'image_url',
+            image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` }
+          }))
+        ];
+        for (const ep of endpoints) {
+          try {
+            const res = await fetchWithTimeout(ep, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${key}`
+              },
+              body: JSON.stringify({
+                model: ep.includes('openai.com') ? 'gpt-4o-mini' : 'gemini-2.5-flash',
+                temperature: 0.2,
+                max_tokens: 1500,
+                messages: [
+                  { role: 'system', content: sys },
+                  { role: 'user', content: imageParts.length ? content : textParts }
+                ]
+              })
+            }, 12000);
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              const msg = data?.choices?.[0]?.message?.content;
+              const txt = Array.isArray(msg)
+                ? msg.map(m => m?.text || '').join('\n').trim()
+                : String(msg || '').trim();
+              if (txt) return txt;
+              openaiErrMsg = 'OpenAI-compatible trả về rỗng';
+            } else {
+              openaiErrMsg = data?.error?.message || `HTTP ${res.status}`;
+            }
+          } catch (e) {
+            openaiErrMsg = e?.name === 'AbortError' ? 'Quá thời gian chờ' : (e?.message || 'Lỗi kết nối');
+          }
+        }
+      }
+
+      // Fallback cuối cùng: Interactions API
+      try {
+        const interRes = await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/interactions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
+          body: JSON.stringify({
+            model: DEFAULT_API_MODEL,
+            input: inputPayload
+          })
+        }, 12000);
+
+        const interData = await interRes.json().catch(() => ({}));
+        if (interRes.ok) {
+          const finalText = extractTextFromResponse(interData);
+          if (finalText) return finalText;
+          interErrMsg = 'Interactions API trả về rỗng';
+        } else {
+          interErrMsg = interData?.error?.message || `Interactions HTTP ${interRes.status}`;
+        }
+      } catch (e) {
+        interErrMsg = e?.name === 'AbortError' ? 'Interactions quá thời gian chờ' : (e?.message || 'Lỗi kết nối Interactions');
+      }
+
+      throw new Error(openaiErrMsg ? `${openaiErrMsg} | ${interErrMsg}` : interErrMsg);
+    }
+
+    function renderMd(md) {
+      return String(md || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')
+        .replace(/\n/g,'<br>');
+    }
+
+    function showSolveError(type, message) {
+      const emptyEl = document.getElementById(type === 'photo' ? 'photoResultEmpty' : 'textResultEmpty');
+      const wrapEl = document.getElementById(type === 'photo' ? 'photoResultWrap' : 'textResultWrap');
+      const textEl = document.getElementById(type === 'photo' ? 'photoResultText' : 'textResultText');
+      if (emptyEl) emptyEl.classList.add('hidden');
+      if (wrapEl && textEl) {
+        textEl.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">Không lấy được kết quả tính: ${renderMd(message)}<br><span class="text-slate-600 font-normal">Hãy kiểm tra lại API Key trong mục Cài đặt hoặc bấm Kiểm tra API.</span></div>`;
+        wrapEl.classList.remove('hidden');
+      }
+    }
+
+    // Bộ giải Toán Offline dự phòng (chạy trực tiếp trên trình duyệt, không cần API)
+    function formatNum(n) {
+      if (!Number.isFinite(n)) return String(n);
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(6)));
+    }
+
+    function solveMathOffline(rawInput) {
+      let s = String(rawInput || '')
+        .toLowerCase()
+        .replace(/giải phương trình|tính|bằng bao nhiêu|\?/g, '')
+        .replace(/[×x]/g, (m, idx, str) => {
+          // Giữ 'x' nếu là biến phương trình, chỉ đổi '×' hoặc 'x' giữa 2 số
+          if (m === '×') return '*';
+          const prev = str[idx - 1];
+          const next = str[idx + 1];
+          if (/\d/.test(prev) && /\d/.test(next)) return '*';
+          return 'x';
+        })
+        .replace(/÷/g, '/')
+        .replace(/−|–/g, '-')
+        .replace(/,/g, '.')
+        .replace(/²/g, '^2')
+        .replace(/\s+/g, '');
+
+      if (!s) return null;
+
+      // 1. Phương trình bậc 1 hoặc bậc 2 một ẩn x
+      if (s.includes('=') && s.includes('x')) {
+        const sides = s.split('=');
+        if (sides.length !== 2) return null;
+
+        const evalPoly = (expr) => {
+          // Trả về hệ số [a, b, c] cho a*x^2 + b*x + c
+          const normalized = expr.replace(/-/g, '+-');
+          const terms = normalized.split('+').filter(Boolean);
+          let a = 0, b = 0, c = 0;
+          for (const t of terms) {
+            if (t.includes('x^2')) {
+              const coef = t.replace('x^2', '');
+              a += coef === '' || coef === '+' ? 1 : (coef === '-' ? -1 : parseFloat(coef));
+            } else if (t.includes('x')) {
+              const coef = t.replace('x', '');
+              b += coef === '' || coef === '+' ? 1 : (coef === '-' ? -1 : parseFloat(coef));
+            } else {
+              c += parseFloat(t);
+            }
+          }
+          if ([a, b, c].some(v => Number.isNaN(v))) return null;
+          return [a, b, c];
+        };
+
+        const L = evalPoly(sides[0]);
+        const R = evalPoly(sides[1]);
+        if (L && R) {
+          const a = L[0] - R[0];
+          const b = L[1] - R[1];
+          const c = L[2] - R[2];
+
+          if (Math.abs(a) < 1e-12) {
+            if (Math.abs(b) < 1e-12) {
+              return Math.abs(c) < 1e-12
+                ? `**Chế độ Offline (Toán)**\nPhương trình có **vô số nghiệm**.`
+                : `**Chế độ Offline (Toán)**\nPhương trình **vô nghiệm**.`;
+            }
+            const x = -c / b;
+            return `**Chế độ Offline (Phương trình bậc nhất)**\n- Rút gọn: \`${formatNum(b)}x + (${formatNum(c)}) = 0\`\n- Chuyển vế: \`${formatNum(b)}x = ${formatNum(-c)}\`\n- **Đáp án:** \`x = ${formatNum(x)}\``;
+          }
+
+          const delta = b * b - 4 * a * c;
+          let out = `**Chế độ Offline (Phương trình bậc hai)**\n- Dạng chuẩn: \`${formatNum(a)}x² + (${formatNum(b)})x + (${formatNum(c)}) = 0\`\n- Biệt thức \`Δ = b² - 4ac = ${formatNum(delta)}\`\n`;
+          if (delta < 0) {
+            out += `- Vì \`Δ < 0\` → **Phương trình vô nghiệm thực.**`;
+          } else if (Math.abs(delta) < 1e-12) {
+            const x = -b / (2 * a);
+            out += `- Vì \`Δ = 0\` → **Nghiệm kép:** \`x = ${formatNum(x)}\``;
+          } else {
+            const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            out += `- **2 nghiệm phân biệt:** \`x₁ = ${formatNum(x1)}\`, \`x₂ = ${formatNum(x2)}\``;
+          }
+          return out;
+          }
+      }
+
+      // 2. Biểu thức số học cơ bản (+ - * / ^ () sqrt)
+      if (/^[0-9+\-*/().^sqrt]+$/.test(s)) {
+        try {
+          const jsExpr = s
+            .replace(/\^/g, '**')
+            .replace(/sqrt\(/g, 'Math.sqrt(');
+          const result = Function(`"use strict"; return (${jsExpr});`)();
+          if (typeof result === 'number' && Number.isFinite(result)) {
+            return `**Chế độ Offline (Tính toán nhanh)**\n- Biểu thức: \`${rawInput.trim()}\`\n- **Kết quả:** \`${formatNum(result)}\``;
+          }
+        } catch (_) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    async function solvePhotoProblem() {
+      if (!currentImageData) return showToast('Vui lòng chọn hoặc chụp ảnh trước');
+      const subject = document.getElementById('photoSubject').value;
+      const note = document.getElementById('photoNote').value.trim();
+      document.getElementById('photoResultEmpty').classList.add('hidden');
+      document.getElementById('photoResultApiPrompt').classList.add('hidden');
+      document.getElementById('photoResultWrap').classList.add('hidden');
+      document.getElementById('photoResultLoading').classList.remove('hidden');
+      try {
+        const ans = await callGemini([
+          { text: `Giải bài trong ảnh. Môn: ${subject}. ${note}` },
+          { inlineData: { mimeType: currentImageData.mimeType, data: currentImageData.base64 } }
+        ]);
+        currentPhotoContext = { subject, answer: ans, note };
+        document.getElementById('photoResultText').innerHTML = renderMd(ans);
+        document.getElementById('photoResultLoading').classList.add('hidden');
+        document.getElementById('photoResultWrap').classList.remove('hidden');
+        document.getElementById('photoResultActions').classList.remove('hidden');
+        addXP(20, 'Giải bài bằng ảnh');
+        if (settings.autoSave) saveCurrentPhotoToHistory(false);
+      } catch (err) {
+        document.getElementById('photoResultLoading').classList.add('hidden');
+        if (err.message === 'MISSING_API_KEY') {
+          document.getElementById('photoResultApiPrompt').classList.remove('hidden');
+        } else {
+          showSolveError('photo', err.message);
+          showToast(`Lỗi giải bài: ${err.message}`);
+        }
+      }
+    }
+
+    function saveCurrentPhotoToHistory(notify) {
+      if (!currentPhotoContext.answer) return;
+      historyList.unshift({ id: Date.now().toString(), type: 'photo', subject: currentPhotoContext.subject, question: currentPhotoContext.note || 'Bài giải từ ảnh', answer: currentPhotoContext.answer, createdAt: new Date().toISOString() });
+      saveScopedState(); renderAllStats();
+      if (notify) showToast('Đã lưu vào lịch sử');
+    }
+
+    async function solveTextProblem() {
+      const q = document.getElementById('textProblemInput').value.trim();
+      if (!q) return showToast('Hãy nhập đề bài');
+      const subject = document.getElementById('textSubject').value;
+      document.getElementById('textResultEmpty').classList.add('hidden');
+      document.getElementById('textResultApiPrompt').classList.add('hidden');
+      document.getElementById('textResultWrap').classList.add('hidden');
+      document.getElementById('textResultLoading').classList.remove('hidden');
+
+      const finishTextSolve = (ans, isOffline = false) => {
+        currentTextContext = { subject, question: q, answer: ans };
+        document.getElementById('textResultText').innerHTML = renderMd(ans);
+        document.getElementById('textResultLoading').classList.add('hidden');
+        document.getElementById('textResultWrap').classList.remove('hidden');
+        document.getElementById('textResultActions').classList.remove('hidden');
+        addXP(isOffline ? 10 : 15, isOffline ? 'Giải Toán Offline' : 'Giải bài nhập nhanh');
+        if (settings.autoSave) {
+          historyList.unshift({ id: Date.now().toString(), type: 'text', subject, question: q, answer: ans, createdAt: new Date().toISOString() });
+          saveScopedState(); renderAllStats();
+        }
+      };
+
+      try {
+        const ans = await callGemini([{ text: `Môn: ${subject}\nĐề: ${q}` }]);
+        finishTextSolve(ans, false);
+      } catch (err) {
+        const offlineAns = solveMathOffline(q);
+        if (offlineAns) {
+          finishTextSolve(offlineAns, true);
+          showToast('Đã giải bằng chế độ Toán Offline');
+          return;
+        }
+        document.getElementById('textResultLoading').classList.add('hidden');
+        if (err.message === 'MISSING_API_KEY') {
+          document.getElementById('textResultApiPrompt').classList.remove('hidden');
+        } else {
+          showSolveError('text', err.message);
+          showToast(`Lỗi giải bài: ${err.message}`);
+        }
+      }
+    }
+
+    async function askFollowUp(type) {
+      const inp = document.getElementById(type === 'photo' ? 'photoFollowUp' : 'textFollowUp');
+      const q = inp.value.trim(); if (!q) return; inp.value = '';
+      const ctx = type === 'photo' ? currentPhotoContext : currentTextContext;
+      const ans = await callGemini([{ text: `Bài giải:\n${ctx.answer}\nHỏi thêm: ${q}` }]);
+      ctx.answer += `\n\nHỏi thêm (${q}): ${ans}`;
+      document.getElementById(type === 'photo' ? 'photoResultText' : 'textResultText').innerHTML = renderMd(ctx.answer);
+    }
+    function copySolution(id) {
+      const ta = document.createElement('textarea');
+      ta.value = document.getElementById(id).innerText;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Đã sao chép');
+    }
+
+    // Pomodoro
+    let pomoSec = 1500, pomoTimer = null, pomoMode = 'focus';
+    function setPomoMode(m) { clearInterval(pomoTimer); pomoTimer = null; pomoMode = m; pomoSec = m === 'focus' ? 1500 : 300; updatePomo(); }
+    function resetPomoTimer() { setPomoMode(pomoMode); }
+    function togglePomoTimer() {
+      if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; return; }
+      pomoTimer = setInterval(() => {
+        pomoSec--; updatePomo();
+        if (pomoSec <= 0) { clearInterval(pomoTimer); pomoTimer = null; if (pomoMode === 'focus') addXP(40, 'Xong Pomodoro 25p'); setPomoMode('break'); }
+      }, 1000);
+    }
+    function updatePomo() {
+      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+      const s = String(pomoSec % 60).padStart(2, '0');
+      document.getElementById('pomoTimeDisplay').textContent = `${m}:${s}`;
+    }
+
+    // History & Analytics
+    function renderHistory() {
+      const kw = (document.getElementById('historySearch').value || '').toLowerCase();
+      const subj = document.getElementById('historyFilterSubject').value;
+      const list = historyList.filter(i => (subj === 'ALL' || i.subject === subj) && (!kw || i.question.toLowerCase().includes(kw) || i.answer.toLowerCase().includes(kw)));
+      document.getElementById('historyList').innerHTML = list.length ? list.map(i => `
+        <div class="glass-card p-4">
+          <div class="flex justify-between text-xs mb-1"><span class="font-bold text-blue-700">${i.subject}</span><span class="text-slate-400">${new Date(i.createdAt).toLocaleDateString('vi-VN')}</span></div>
+          <div class="text-sm font-bold text-slate-900">${i.question}</div>
+          <div class="text-xs text-slate-600 mt-2 line-clamp-3">${i.answer}</div>
+        </div>
+      `).join('') : '<div class="glass-card p-8 text-center text-xs text-slate-500 col-span-full">Chưa có bài giải nào.</div>';
+    }
+    function clearAllHistory() { historyList = []; saveScopedState(); renderAllStats(); renderHistory(); showToast('Đã xóa lịch sử'); }
+    function renderAnalytics() {
+      const photo = historyList.filter(i => i.type === 'photo').length;
+      document.getElementById('statTotal').textContent = historyList.length;
+      document.getElementById('statPhoto').textContent = photo;
+      document.getElementById('statText').textContent = historyList.length - photo;
+      document.getElementById('statSubjects').textContent = new Set(historyList.map(i => i.subject)).size;
+      const labels = ['CN','T2','T3','T4','T5','T6','T7'];
+      const days = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(); d.setDate(d.getDate() - (6 - i));
+        const cnt = historyList.filter(x => new Date(x.createdAt).toDateString() === d.toDateString()).length;
+        return { l: labels[d.getDay()], cnt };
+      });
+      const max = Math.max(3, ...days.map(x => x.cnt));
+      document.getElementById('barChartContainer').innerHTML = days.map(d => `
+        <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+          <span class="text-xs font-bold text-blue-700">${d.cnt}</span>
+          <div class="w-full max-w-[36px] h-full bg-blue-100/70 rounded-full flex items-end p-0.5">
+            <div class="bar-fill w-full rounded-full bg-gradient-to-t from-blue-600 to-sky-400" style="height:${Math.max(8, Math.round(d.cnt/max*100))}%"></div>
+          </div>
+          <span class="text-xs text-slate-500">${d.l}</span>
+        </div>
+      `).join('');
+    }
+
+    // Auth
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isLogin = mode === 'login';
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabRegister = document.getElementById('authTabRegister');
+      const nameWrap = document.getElementById('authNameWrap');
+      const err = document.getElementById('authError');
+
+      if (tabLogin) {
+        tabLogin.className = isLogin
+          ? 'py-2 rounded-xl bg-blue-600 text-white text-xs font-bold'
+          : 'py-2 rounded-xl text-slate-600 text-xs font-bold';
+      }
+      if (tabRegister) {
+        tabRegister.className = !isLogin
+          ? 'py-2 rounded-xl bg-blue-600 text-white text-xs font-bold'
+          : 'py-2 rounded-xl text-slate-600 text-xs font-bold';
+      }
+      if (nameWrap) nameWrap.classList.toggle('hidden', isLogin);
+      if (err) err.classList.add('hidden');
+    }
+
+    function closeAuthModal() {
+      const m = document.getElementById('authModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openAuthModal() {
+      const m = document.getElementById('authModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      const users = JSON.parse(localStorage.getItem('pijma_users_v2') || '{}');
+      const u = currentUser && users[currentUser];
+      document.getElementById('authFormView').classList.toggle('hidden', !!u);
+      document.getElementById('authProfileView').classList.toggle('hidden', !u);
+      document.getElementById('authProfileView').classList.toggle('flex', !!u);
+      if (u) {
+        document.getElementById('profileName').textContent = u.name;
+        document.getElementById('profileUser').textContent = u.email || currentUser;
+        document.getElementById('profileRankBadge').textContent = getRank(game.xp).cur.name;
+      } else {
+      switchAuthTab(authMode || 'login');
+      }
+    }
+    function submitAuth() {
+      const email = document.getElementById('authUsername').value.trim().toLowerCase();
+      const p = document.getElementById('authPassword').value;
+      const name = document.getElementById('authDisplayName').value.trim() || email.split('@')[0];
+      const err = document.getElementById('authError');
+      if (!email || !email.includes('@') || !p) {
+        err.textContent = 'Nhập đúng Gmail và mật khẩu.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem('pijma_users_v2') || '{}');
+      if (authMode === 'register') {
+        if (users[email]) { err.textContent = 'Gmail này đã được đăng ký.'; err.classList.remove('hidden'); return; }
+        users[email] = { email, name, pass: p };
+        localStorage.setItem('pijma_users_v2', JSON.stringify(users));
+        currentUser = email; localStorage.setItem('pijma_user_v2', email);
+        saveScopedState();
+      } else {
+        if (!users[email] || users[email].pass !== p) { err.textContent = 'Sai Gmail hoặc mật khẩu.'; err.classList.remove('hidden'); return; }
+        currentUser = email; localStorage.setItem('pijma_user_v2', email);
+        loadScopedState();
+      }
+      err.classList.add('hidden');
+      updateAuthLabels(); renderAllStats(); closeAuthModal(); showToast('Đã đăng nhập tài khoản');
+    }
+    function logoutAccount() {
+      currentUser = null; localStorage.removeItem('pijma_user_v2');
+      loadScopedState(); updateAuthLabels(); renderAllStats(); closeAuthModal();
+    }
+    function updateAuthLabels() {
+      const users = JSON.parse(localStorage.getItem('pijma_users_v2') || '{}');
+      const label = currentUser && users[currentUser] ? users[currentUser].name : 'Đăng nhập';
+      document.getElementById('hdrAuthLabel').textContent = label;
+      document.getElementById('sidebarAuthLabel').textContent = currentUser ? label : 'Đăng nhập / Lưu Rank';
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      const opts = ALL_SUBJECTS.map(s => `<option value="${s.id}">${s.id}</option>`).join('');
+      document.querySelectorAll('.subject-select').forEach(el => el.innerHTML = opts);
+      document.getElementById('historyFilterSubject').innerHTML = '<option value="ALL">Tất cả môn</option>' + opts;
+      document.getElementById('allSubjectsGrid').innerHTML = ALL_SUBJECTS.filter(s => s.id !== 'Tự động nhận diện').map(s => `
+        <button onclick="document.getElementById('textSubject').value='${s.id}';updateTextPlaceholder();switchTab('text');" class="clay-pill p-3 rounded-2xl bg-white/90 flex flex-col items-center gap-1.5">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center"><i data-lucide="${s.icon}" class="w-5 h-5"></i></div>
+          <span class="text-xs font-bold text-slate-800">${s.name}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('settingApiKey').value = settings.apiKey || '';
+      updateApiStatusUI();
+      document.getElementById('settingDarkMode').checked = !!settings.darkMode;
+      document.getElementById('settingAnimations').checked = settings.animations;
+      document.getElementById('settingAutoSave').checked = settings.autoSave;
+      applyThemeAndMotion();
+      updateTextPlaceholder();
+      const now = new Date();
+      document.getElementById('calMonthYear').textContent = `Tháng ${now.getMonth() + 1}, ${now.getFullYear()}`;
+      document.getElementById('calTodayBadge').textContent = now.getDate();
+      const start = new Date(now); start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      document.getElementById('miniCalendarDays').innerHTML = ['T2','T3','T4','T5','T6','T7','CN'].map((n, i) => {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        const today = d.toDateString() === now.toDateString();
+        return `<div class="py-2 rounded-2xl ${today ? 'bg-blue-600 text-white' : 'bg-white/60 text-slate-600'}"><div class="text-[10px]">${n}</div><div class="text-sm font-bold">${d.getDate()}</div></div>`;
+      }).join('');
+
+      loadScopedState();
+      updateAuthLabels();
+      renderAllStats();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
